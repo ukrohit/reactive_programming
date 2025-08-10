@@ -1,0 +1,37 @@
+package com.ukrohit.playground.webflux;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.core.ParameterizedTypeReference;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.client.RestClient;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("traditional")
+public class TraditionalController {
+
+    public static final Logger logger= LoggerFactory.getLogger(TraditionalController.class);
+
+    public final RestClient restClient= RestClient.builder()
+            .baseUrl("http://localhost:6060")
+            .build();
+
+    @GetMapping("products")
+    public List<Product> getProducts()
+    {
+        List<Product> products = this.restClient.get()
+                .uri("/demo01/products")
+                .retrieve()
+                .body(new ParameterizedTypeReference<List<Product>>() {
+                });
+
+        logger.info("products :{}",products);
+
+        return products;
+    }
+
+}
